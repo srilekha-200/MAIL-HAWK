@@ -1,0 +1,1663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAIL HAWK | Cyber Investigation Portal</title>
+
+<style>
+:root {
+    --navy: #071a33;
+    --navy2: #0d2a4d;
+    --blue: #2f80c9;
+    --bg: #f2f6fb;
+    --white: #ffffff;
+    --text: #182b43;
+    --muted: #718198;
+    --line: #dce5ef;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LOGIN PAGE */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #06152a, #174d78);
+}
+
+.login-card {
+    width: min(440px, 100%);
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 20px 50px #0004;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.eagle {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--navy2);
+    color: white;
+    font-size: 32px;
+}
+
+.brand h1 {
+    font-size: 23px;
+    letter-spacing: 2px;
+    color: var(--navy);
+}
+
+.brand small {
+    display: block;
+    color: gray;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.login-card h2 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.field {
+    margin-top: 18px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--blue);
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.dark {
+    background: var(--navy2);
+}
+
+.btn.ghost {
+    background: #eaf2f9;
+    color: var(--navy);
+}
+
+.btn.full {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.notice {
+    margin-top: 17px;
+    padding: 12px;
+    background: #eef5fb;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* MAIN APPLICATION */
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--navy);
+    color: white;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .brand {
+    margin-bottom: 30px;
+}
+
+.sidebar .brand h1 {
+    color: white;
+}
+
+.sidebar .brand small {
+    color: #9bb5d0;
+}
+
+.nav-label {
+    font-size: 10px;
+    color: #819bb7;
+    margin: 15px 10px;
+}
+
+.nav button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #c5d3e2;
+    text-align: left;
+    padding: 13px;
+    border-radius: 9px;
+    margin: 3px 0;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #1a4268;
+    color: white;
+}
+
+.nav button span {
+    display: inline-block;
+    width: 25px;
+}
+
+.side-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    font-size: 11px;
+    color: #91a9c2;
+    line-height: 1.7;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 25px 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    color: var(--navy);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    color: green;
+    background: #e5f6ed;
+    padding: 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.officer {
+    background: white;
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.banner {
+    background: linear-gradient(115deg, #0b2746, #174d78);
+    border-radius: 17px;
+    color: white;
+    padding: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner h2 {
+    margin-bottom: 10px;
+}
+
+.banner p {
+    color: #c7d9e9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.banner-mark {
+    font-size: 65px;
+}
+
+.section {
+    display: none;
+    margin-top: 25px;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h2 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card, .panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card strong {
+    display: block;
+    font-size: 27px;
+    color: var(--navy);
+    margin-top: 8px;
+}
+
+.card .ico {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.panel h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-grid .field {
+    margin-top: 8px;
+}
+
+.span2 {
+    grid-column: 1 / -1;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.result {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eef6fc;
+    border: 1px solid #d9e9f5;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.result.show {
+    display: block;
+}
+
+.result.error {
+    background: #fff2f2;
+    color: #9e3540;
+}
+
+.small-note {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #e9eff5;
+}
+
+th {
+    color: #74869a;
+    font-size: 10px;
+}
+
+.empty {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+
+.timeline {
+    border-left: 2px solid #d7e5f1;
+    margin-left: 8px;
+    padding-left: 20px;
+}
+
+.event {
+    margin-bottom: 20px;
+}
+
+.event small {
+    color: gray;
+}
+
+.event p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.pill {
+    background: #e8f4ed;
+    color: green;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.pill.warn {
+    background: #fff4dc;
+    color: #986513;
+}
+
+.pill.high {
+    background: #ffebed;
+    color: #b53345;
+}
+
+.bar {
+    height: 9px;
+    border-radius: 20px;
+    background: #eaf0f5;
+    margin: 8px 0 15px;
+    overflow: hidden;
+}
+
+.bar div {
+    height: 100%;
+    background: linear-gradient(90deg, #246da8, #54bfd2);
+}
+
+.map-placeholder {
+    min-height: 175px;
+    border-radius: 12px;
+    background: #eaf2f8;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #54708c;
+}
+
+footer {
+    text-align: center;
+    color: #93a1b0;
+    font-size: 10px;
+    padding: 25px;
+}
+
+@media(max-width: 1000px) {
+    .sidebar {
+        width: 215px;
+    }
+
+    .main {
+        margin-left: 215px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .nav-label, .side-bottom {
+        display: none;
+    }
+
+    .nav button {
+        white-space: nowrap;
+        width: auto;
+    }
+
+    .main {
+        margin: 0;
+        padding: 15px;
+    }
+
+    .grid2, .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span2 {
+        grid-column: auto;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section class="login-screen" id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="brand">
+            <div class="eagle">🦅</div>
+
+            <div>
+                <h1>MAIL HAWK</h1>
+                <small>CYBER INVESTIGATION PORTAL</small>
+            </div>
+        </div>
+
+        <h2>Officer Access</h2>
+
+        <p>Sign in to the MAIL HAWK demonstration portal.</p>
+
+        <div class="field">
+            <label>OFFICER ID</label>
+            <input id="officerId" placeholder="Enter Officer ID">
+        </div>
+
+        <div class="field">
+            <label>PASSWORD</label>
+            <input id="officerPass" type="password" placeholder="Enter Password">
+        </div>
+
+        <button class="btn dark full" onclick="demoLogin()">
+            Sign In
+        </button>
+
+        <div class="notice">
+            Academic prototype only. This login does not verify police identity.
+            Real authentication requires a secure backend.
+        </div>
+
+        <p class="small-note">
+            Demo: Enter any non-empty ID and password.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN DASHBOARD -->
+
+<div class="app" id="app">
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="eagle">🦅</div>
+
+        <div>
+            <h1>MAIL HAWK</h1>
+            <small>CYBER INTELLIGENCE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">INVESTIGATION WORKSPACE</div>
+
+    <nav class="nav">
+
+        <button class="active" onclick="showPage('dashboard',this)">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button onclick="showPage('cases',this)">
+            <span>▤</span> Case Management
+        </button>
+
+        <button onclick="showPage('scanner',this)">
+            <span>✉</span> Email Scanner
+        </button>
+
+        <button onclick="showPage('geo',this)">
+            <span>◎</span> IP Geolocation
+        </button>
+
+        <button onclick="showPage('forensics',this)">
+            <span>⌕</span> Forensics Log
+        </button>
+
+        <button onclick="showPage('alerts',this)">
+            <span>⚑</span> Threat Alerts
+        </button>
+
+        <button onclick="showPage('analytics',this)">
+            <span>▥</span> Analytics
+        </button>
+
+        <button onclick="showPage('audit',this)">
+            <span>☷</span> Audit Trail
+        </button>
+
+    </nav>
+
+    <div class="side-bottom">
+        🛡 Authorized-workflow prototype<br>
+        MAIL HAWK © 2026<br>
+        Not an official police system
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h2>Intelligence Operations Center</h2>
+            <p class="subtitle">Cyber investigation workspace</p>
+        </div>
+
+        <div class="top-actions">
+            <span class="status">● Demo system active</span>
+            <span class="officer" id="officerBadge">Officer: Demo</span>
+            <button class="btn ghost" onclick="logout()">Sign Out</button>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="section active">
+
+        <div class="banner">
+
+            <div>
+                <h2>Welcome to MAIL HAWK</h2>
+
+                <p>
+                    Cyber Intelligence and Digital Investigation Portal.
+                    Manage case records, review email indicators and
+                    perform approximate public IP geolocation lookups.
+                </p>
+            </div>
+
+            <div class="banner-mark">🦅</div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="ico">▤</div>
+                <p>Total Cases</p>
+                <strong id="caseCount">0</strong>
+            </div>
+
+            <div class="card">
+                <div class="ico">✉</div>
+                <p>Email Scans</p>
+                <strong id="scanCount">0</strong>
+            </div>
+
+            <div class="card">
+                <div class="ico">◎</div>
+                <p>IP Lookups</p>
+                <strong id="ipCount">0</strong>
+            </div>
+
+            <div class="card">
+                <div class="ico">⚑</div>
+                <p>Threat Alerts</p>
+                <strong id="threatCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h3>System Information</h3>
+            <p class="small-note">
+                MAIL HAWK is an academic demonstration of a cyber
+                investigation workflow. Its results are not official
+                forensic evidence.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- CASE MANAGEMENT -->
+
+    <section id="cases" class="section">
+
+        <h2>Case Management</h2>
+
+        <p class="subtitle">
+            Create and manage demonstration investigation records.
+        </p>
+
+        <div class="panel">
+
+            <h3>Create New Case</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>CASE ID</label>
+                    <input id="caseId" placeholder="MH-2026-001">
+                </div>
+
+                <div class="field">
+                    <label>CASE TITLE</label>
+                    <input id="caseTitle" placeholder="Case description">
+                </div>
+
+                <div class="field">
+                    <label>OFFICER / TEAM</label>
+                    <input id="caseOfficer" placeholder="Officer name">
+                </div>
+
+                <div class="field">
+                    <label>PRIORITY</label>
+
+                    <select id="casePriority">
+                        <option>Routine</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+                </div>
+
+                <div class="field span2">
+                    <label>CASE NOTES</label>
+                    <textarea id="caseNotes" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="createCase()">Save Case</button>
+            </div>
+
+            <div id="caseResult" class="result"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Case Register</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Case ID</th>
+                        <th>Title</th>
+                        <th>Officer</th>
+                        <th>Priority</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody id="caseRows">
+                    <tr>
+                        <td colspan="5" class="empty">No cases created.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- EMAIL SCANNER -->
+
+    <section id="scanner" class="section">
+
+        <h2>Email Threat Scanner</h2>
+
+        <p class="subtitle">
+            Basic keyword-based email screening demonstration.
+        </p>
+
+        <div class="panel">
+
+            <h3>Email Information</h3>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>SENDER NAME</label>
+                    <input id="senderName">
+                </div>
+
+                <div class="field">
+                    <label>SENDER EMAIL</label>
+                    <input id="senderEmail" type="email">
+                </div>
+
+                <div class="field span2">
+                    <label>SUBJECT</label>
+                    <input id="emailSubject">
+                </div>
+
+                <div class="field span2">
+                    <label>EMAIL CONTENT</label>
+                    <textarea id="emailText" rows="5"></textarea>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button class="btn" onclick="scanEmail()">Analyze Email</button>
+            </div>
+
+            <div id="scanResult" class="result"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- IP GEOLOCATION -->
+
+    <section id="geo" class="section">
+
+        <h2>IP Geolocation Intelligence</h2>
+
+        <p class="subtitle">
+            Lookup approximate location information for a public IPv4 address.
+        </p>
+
+        <div class="grid2">
+
+            <div class="panel">
+
+                <h3>Lookup Parameters</h3>
+
+                <div class="field">
+                    <label>CASE ID</label>
+                    <input id="geoCase" placeholder="Enter Case Reference Number">
+                </div>
+
+                <div class="field">
+                    <label>PUBLIC IP ADDRESS</label>
+                    <input id="ipInput" placeholder="Example: 8.8.8.8">
+                </div>
+
+                <div class="field">
+                    <label>EVENT DATE & TIME</label>
+                    <input id="eventTime" type="datetime-local">
+                </div>
+
+                <div class="field">
+                    <label>TIME ZONE</label>
+
+                    <select id="timeZone">
+                        <option value="Asia/Kolkata">IST</option>
+                        <option value="UTC">UTC</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>SOURCE PORT (OPTIONAL)</label>
+                    <input id="sourcePort" type="number" min="1" max="65535">
+                </div>
+
+                <div class="actions">
+                    <button class="btn" id="lookupBtn" onclick="lookupIP()">
+                        Lookup Location
+                    </button>
+
+                    <button class="btn ghost" onclick="clearGeo()">
+                        Clear
+                    </button>
+                </div>
+
+                <div id="geoResult" class="result"></div>
+
+                <p class="small-note">
+                    Location results are approximate network locations.
+                    They cannot identify a person or reveal an exact home address.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Location Preview</h3>
+
+                <div id="mapPreview" class="map-placeholder">
+                    ◎<br>
+                    Location preview<br>
+                    <small>Run a lookup to view coordinates.</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORENSICS LOG -->
+
+    <section id="forensics" class="section">
+
+        <h2>Digital Forensics Log</h2>
+
+        <p class="subtitle">Session activity timeline.</p>
+
+        <div class="panel">
+
+            <h3>Activity Timeline</h3>
+
+            <div class="timeline" id="timeline">
+
+                <div class="event">
+                    <small>SESSION START</small>
+                    <p>MAIL HAWK workspace opened.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- THREAT ALERTS -->
+
+    <section id="alerts" class="section">
+
+        <h2>Threat Alerts</h2>
+
+        <p class="subtitle">Indicators identified during email screening.</p>
+
+        <div class="panel">
+
+            <h3>Alert Records</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Sender</th>
+                        <th>Finding</th>
+                        <th>Risk</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+
+                <tbody id="alertRows">
+                    <tr>
+                        <td colspan="5" class="empty">No alerts generated.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+
+    <section id="analytics" class="section">
+
+        <h2>Analytics</h2>
+
+        <p class="subtitle">Activity statistics for this browser session.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Cases</p>
+                <strong id="aCases">0</strong>
+            </div>
+
+            <div class="card">
+                <p>Email Scans</p>
+                <strong id="aScans">0</strong>
+            </div>
+
+            <div class="card">
+                <p>IP Lookups</p>
+                <strong id="aIps">0</strong>
+            </div>
+
+            <div class="card">
+                <p>Flagged Emails</p>
+                <strong id="aFlags">0</strong>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Session Activity Distribution</h3>
+
+            <p>Cases</p>
+            <div class="bar"><div id="caseBar" style="width:0%"></div></div>
+
+            <p>Email Scans</p>
+            <div class="bar"><div id="scanBar" style="width:0%"></div></div>
+
+            <p>IP Lookups</p>
+            <div class="bar"><div id="ipBar" style="width:0%"></div></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AUDIT TRAIL -->
+
+    <section id="audit" class="section">
+
+        <h2>Audit Trail</h2>
+
+        <p class="subtitle">Record of actions performed in this demo session.</p>
+
+        <div class="panel">
+
+            <h3>Recent Actions</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Officer</th>
+                        <th>Action</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+
+                <tbody id="auditRows">
+                    <tr>
+                        <td colspan="4" class="empty">No actions recorded.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        MAIL HAWK | Cyber Investigation Portal | Academic Prototype
+    </footer>
+
+</main>
+</div>
+
+
+<script>
+
+/* APPLICATION DATA */
+
+let cases = [];
+let scans = 0;
+let ipLookups = 0;
+let flags = 0;
+let audit = [];
+
+const $ = id => document.getElementById(id);
+
+
+/* LOGIN FUNCTION */
+
+function demoLogin() {
+
+    const id = $("officerId").value.trim();
+    const pass = $("officerPass").value;
+
+    if (!id || !pass) {
+        alert("Enter Officer ID and Password.");
+        return;
+    }
+
+    $("officerBadge").textContent = "Officer: " + id;
+
+    $("loginScreen").style.display = "none";
+    $("app").style.display = "block";
+
+    addAudit("Demo sign-in", "Local session");
+    logEvent("Officer session started.");
+
+}
+
+
+/* LOGOUT FUNCTION */
+
+function logout() {
+
+    $("app").style.display = "none";
+    $("loginScreen").style.display = "grid";
+
+    $("officerPass").value = "";
+
+}
+
+
+/* NAVIGATION */
+
+function showPage(id, button) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    $(id).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+}
+
+
+/* SAFE TEXT DISPLAY */
+
+function esc(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+
+}
+
+
+/* DATE AND TIME */
+
+function stamp() {
+    return new Date().toLocaleString();
+}
+
+
+/* AUDIT TRAIL */
+
+function addAudit(action, ref = "—") {
+
+    audit.unshift({
+        time: stamp(),
+        officer: $("officerBadge").textContent,
+        action: action,
+        ref: ref
+    });
+
+    $("auditRows").innerHTML = audit.map(item => `
+        <tr>
+            <td>${esc(item.time)}</td>
+            <td>${esc(item.officer)}</td>
+            <td>${esc(item.action)}</td>
+            <td>${esc(item.ref)}</td>
+        </tr>
+    `).join("");
+
+}
+
+
+/* FORENSICS TIMELINE */
+
+function logEvent(message) {
+
+    const event = document.createElement("div");
+
+    event.className = "event";
+
+    const time = document.createElement("small");
+    time.textContent = stamp();
+
+    const description = document.createElement("p");
+    description.textContent = message;
+
+    event.append(time, description);
+
+    $("timeline").prepend(event);
+
+}
+
+
+/* DASHBOARD STATISTICS */
+
+function updateStats() {
+
+    $("caseCount").textContent = cases.length;
+    $("aCases").textContent = cases.length;
+
+    $("scanCount").textContent = scans;
+    $("aScans").textContent = scans;
+
+    $("ipCount").textContent = ipLookups;
+    $("aIps").textContent = ipLookups;
+
+    $("threatCount").textContent = flags;
+    $("aFlags").textContent = flags;
+
+    const max = Math.max(cases.length, scans, ipLookups, 1);
+
+    $("caseBar").style.width = (cases.length / max * 100) + "%";
+    $("scanBar").style.width = (scans / max * 100) + "%";
+    $("ipBar").style.width = (ipLookups / max * 100) + "%";
+
+}
+
+
+/* CASE MANAGEMENT */
+
+function createCase() {
+
+    const id = $("caseId").value.trim();
+    const title = $("caseTitle").value.trim();
+
+    if (!id || !title) {
+
+        $("caseResult").className = "result show error";
+        $("caseResult").textContent = "Enter Case ID and Case Title.";
+
+        return;
+    }
+
+    if (cases.some(c => c.id.toLowerCase() === id.toLowerCase())) {
+
+        $("caseResult").className = "result show error";
+        $("caseResult").textContent = "This Case ID already exists.";
+
+        return;
+    }
+
+    const caseData = {
+
+        id: id,
+        title: title,
+        officer: $("caseOfficer").value.trim() || "Not specified",
+        priority: $("casePriority").value,
+        date: stamp()
+
+    };
+
+    cases.unshift(caseData);
+
+    $("caseRows").innerHTML = cases.map(c => `
+        <tr>
+            <td>${esc(c.id)}</td>
+            <td>${esc(c.title)}</td>
+            <td>${esc(c.officer)}</td>
+            <td>${esc(c.priority)}</td>
+            <td>${esc(c.date)}</td>
+        </tr>
+    `).join("");
+
+    $("caseResult").className = "result show";
+    $("caseResult").textContent = "Case saved in this browser session.";
+
+    addAudit("Created case", id);
+    logEvent("Created case " + id);
+
+    updateStats();
+
+}
+
+
+/* EMAIL SCANNER */
+
+function scanEmail() {
+
+    const sender = $("senderName").value.trim();
+    const email = $("senderEmail").value.trim();
+    const subject = $("emailSubject").value.trim();
+    const content = $("emailText").value.trim();
+
+    const out = $("scanResult");
+
+    if (!sender || !email || !subject || !content) {
+
+        out.className = "result show error";
+        out.textContent = "Please complete all email fields.";
+
+        return;
+    }
+
+    const text = (subject + " " + content).toLowerCase();
+
+    const indicators = [];
+
+    const keywords = [
+        "verify your account",
+        "account suspended",
+        "confirm your password",
+        "login immediately",
+        "bank details",
+        "click here",
+        "urgent action required",
+        "share your otp",
+        "confirm your identity"
+    ];
+
+    keywords.forEach(word => {
+
+        if (text.includes(word)) {
+            indicators.push("Possible phishing phrase: " + word);
+        }
+
+    });
+
+    if (text.includes("http://")) {
+        indicators.push("Insecure HTTP link mentioned");
+    }
+
+    if ((text.match(/https?:\/\//g) || []).length > 2) {
+        indicators.push("Multiple links mentioned");
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        indicators.push("Sender email format appears invalid");
+    }
+
+    const score = Math.min(100, indicators.length * 20);
+
+    const level =
+        score >= 60 ? "HIGH" :
+        score >= 20 ? "MEDIUM" : "LOW";
+
+    scans++;
+
+    if (level === "HIGH") {
+        flags++;
+    }
+
+    out.className = "result show";
+
+    out.innerHTML = `
+        <b>Email Screening Result</b><br>
+
+        Sender: ${esc(sender)}<br>
+        Email: ${esc(email)}<br>
+        Subject: ${esc(subject)}<br>
+
+        Risk:
+        <span class="pill ${level === "HIGH" ? "high" : level === "MEDIUM" ? "warn" : ""}">
+            ${level}
+        </span>
+
+        <br>
+        Score: ${score}/100
+
+        <br><br>
+        <b>Indicators</b><br>
+
+        ${indicators.length
+            ? indicators.map(esc).join("<br>")
+            : "No listed keyword indicators found."
+        }
+
+        <br><br>
+        <small>
+            This is a keyword-based demonstration, not a reliable
+            forensic or malware detection verdict.
+        </small>
+    `;
+
+    const row = document.createElement("tr");
+
+    [
+        stamp(),
+        email,
+        indicators.join("; ") || "No listed indicators",
+        level,
+        score + "/100"
+    ].forEach(value => {
+
+        const td = document.createElement("td");
+        td.textContent = value;
+
+        row.appendChild(td);
+
+    });
+
+    const alertRows = $("alertRows");
+
+    if (alertRows.querySelector(".empty")) {
+        alertRows.innerHTML = "";
+    }
+
+    alertRows.prepend(row);
+
+    addAudit("Email text screened", email);
+
+    logEvent("Email screening completed for " + email);
+
+    updateStats();
+
+}
+
+
+/* IPV4 VALIDATION */
+
+function validIPv4(ip) {
+
+    const parts = ip.split(".");
+
+    return parts.length === 4 &&
+        parts.every(part =>
+            /^\d{1,3}$/.test(part) &&
+            Number(part) >= 0 &&
+            Number(part) <= 255
+        );
+
+}
+
+
+/* CLEAR GEOLOCATION FORM */
+
+function clearGeo() {
+
+    $("ipInput").value = "";
+    $("geoCase").value = "";
+    $("eventTime").value = "";
+    $("sourcePort").value = "";
+
+    $("geoResult").className = "result";
+    $("geoResult").innerHTML = "";
+
+    $("mapPreview").innerHTML =
+        "◎<br>Location Preview<br><small>Run a lookup to view coordinates.</small>";
+
+}
+
+
+/* IP GEOLOCATION */
+
+async function lookupIP() {
+
+    const ip = $("ipInput").value.trim();
+
+    const out = $("geoResult");
+    const btn = $("lookupBtn");
+
+    if (!ip) {
+
+        out.className = "result show error";
+        out.textContent = "Enter a public IPv4 address.";
+
+        return;
+    }
+
+    if (!validIPv4(ip)) {
+
+        out.className = "result show error";
+        out.textContent = "Enter IPv4 in dotted format, e.g. 8.8.8.8.";
+
+        return;
+    }
+
+    const oct = ip.split(".").map(Number);
+
+    const isPrivate =
+        oct[0] === 10 ||
+        oct[0] === 127 ||
+        oct[0] === 0 ||
+        (oct[0] === 192 && oct[1] === 168) ||
+        (oct[0] === 172 && oct[1] >= 16 && oct[1] <= 31);
+
+    if (isPrivate) {
+
+        out.className = "result show error";
+        out.textContent = "Private or loopback IP addresses cannot be publicly geolocated.";
+
+        return;
+    }
+
+    const port = $("sourcePort").value;
+
+    if (port && (Number(port) < 1 || Number(port) > 65535)) {
+
+        out.className = "result show error";
+        out.textContent = "Source port must be between 1 and 65535.";
+
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Looking up...";
+
+    out.className = "result show";
+    out.textContent = "Requesting approximate IP location...";
+
+    try {
+
+        const response = await fetch(
+            "https://ipwho.is/" + encodeURIComponent(ip)
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message || "IP lookup failed.");
+        }
+
+        ipLookups++;
+
+        const caseRef = $("geoCase").value.trim() || "Not provided";
+
+        const eventTime = $("eventTime").value
+            ? $("eventTime").value + " (" + $("timeZone").value + ")"
+            : "Not provided";
+
+        out.innerHTML = `
+
+            <b>Approximate IP Geolocation</b><br>
+
+            IP Address: ${esc(data.ip)}<br>
+
+            Country: ${esc(data.country || "Unavailable")}<br>
+
+            Region: ${esc(data.region || "Unavailable")}<br>
+
+            City: ${esc(data.city || "Unavailable")}<br>
+
+            Postal Code: ${esc(data.postal || "Unavailable")}<br>
+
+            Latitude: ${esc(data.latitude)}<br>
+
+            Longitude: ${esc(data.longitude)}<br>
+
+            ISP: ${esc(data.connection?.isp || "Unavailable")}<br>
+
+            ASN: ${esc(data.connection?.asn || "Unavailable")}<br>
+
+            <br>
+
+            <b>Investigation Reference</b><br>
+
+            Case ID: ${esc(caseRef)}<br>
+
+            Event Time: ${esc(eventTime)}<br>
+
+            Source Port: ${esc(port || "Not provided")}<br>
+
+            <br>
+
+            <span class="pill warn">
+                Approximate network location only
+            </span>
+
+        `;
+
+        $("mapPreview").innerHTML = `
+
+            <div>
+
+                <div style="font-size:32px">📍</div>
+
+                <b>
+                    ${esc(data.city || "Location")},
+                    ${esc(data.country || "")}
+                </b>
+
+                <br>
+
+                <small>
+                    Latitude: ${esc(data.latitude)}
+                    |
+                    Longitude: ${esc(data.longitude)}
+                </small>
+
+                <br>
+
+                <small>
+                    Approximate IP location, not exact device location.
+                </small>
+
+            </div>
+
+        `;
+
+        addAudit("Public IP geolocation lookup", ip);
+
+        logEvent("IP lookup completed for " + ip);
+
+        updateStats();
+
+    }
+
+    catch (error) {
+
+        out.className = "result show error";
+
+        out.textContent =
+            "Lookup unavailable: " + error.message +
+            ". Check your internet connection.";
+
+    }
+
+    finally {
+
+        btn.disabled = false;
+        btn.textContent = "Lookup Location";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
